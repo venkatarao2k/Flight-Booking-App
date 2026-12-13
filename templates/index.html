@@ -1,0 +1,107 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>SkyFly - Flight Booking</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #002b5b, #00a8cc);
+            min-height: 100vh;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            background: white;
+            padding: 35px;
+            width: 400px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px #0004;
+        }
+
+        h1 {
+            color: #002b5b;
+            text-align: center;
+        }
+
+        p {
+            text-align: center;
+            color: #666;
+        }
+
+        input, select, button {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            box-sizing: border-box;
+        }
+
+        button {
+            background: #0077cc;
+            color: white;
+            font-size: 17px;
+            border: none;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #002b5b;
+        }
+
+        .success {
+            color: green;
+            background: #e8f5e9;
+            padding: 15px;
+            border-radius: 6px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>✈ SkyFly Airlines</h1>
+    <p>Book your next journey with us</p>
+
+    <form method="POST">
+
+        <label>Passenger Name</label>
+        <input type="text" name="name" required>
+
+        <label>From</label>
+        <select name="source" required>
+            <option>Chennai</option>
+            <option>Hyderabad</option>
+            <option>Bangalore</option>
+            <option>Delhi</option>
+            <option>Mumbai</option>
+        </select>
+
+        <label>To</label>
+        <select name="destination" required>
+            <option>Delhi</option>
+            <option>Mumbai</option>
+            <option>Chennai</option>
+            <option>Hyderabad</option>
+            <option>Bangalore</option>
+        </select>
+
+        <label>Journey Date</label>
+        <input type="date" name="date" required>
+
+        <button type="submit">Book Flight</button>
+
+    </form>
+
+    {% if message %}
+        <div class="success">{{ message }}</div>
+    {% endif %}
+
+</div>
+
+</body>
+</html>
